@@ -5,19 +5,21 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium transition-[color,box-shadow] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg:not([class*='size-'])]:size-4 [&_svg]:shrink-0 outline-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[3px] aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
+  "text-nowrap rounded min-h-9 flex items-center justify-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-[6px] border transition-all duration-200 focus:outline-none cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-        destructive:
-          "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40",
-        outline:
-          "border border-input bg-background shadow-xs hover:bg-accent hover:text-accent-foreground",
-        secondary:
-          "bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
-        ghost: "hover:bg-accent hover:text-accent-foreground",
+          "bg-blue-800 text-white border-blue-800 dark:border-blue-900/50 hover:bg-blue-900 dark:hover:bg-blue-800 focus:ring-blue-500 cursor-pointer",
+        outline: "bg-transparent text-blue-800 dark:text-blue-400 border-blue-800 dark:border-blue-900/50 hover:bg-blue-800/20 dark:hover:bg-blue-900/30 focus:ring-blue-800 cursor-pointer",
+        secondary: "bg-card text-foreground/80 dark:text-foreground/90 border-border hover:bg-muted focus:ring-blue-500 cursor-pointer",
+        danger: "bg-red-600 text-white border-red-600 hover:bg-red-700 focus:ring-red-500 cursor-pointer",
+        success: "bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-700 focus:ring-emerald-500 cursor-pointer",
+        success_outline: "bg-transparent text-green-800 dark:text-green-400 border-green-800 dark:border-green-900/50 hover:bg-green-50 dark:hover:bg-green-900/20 focus:ring-green-800 cursor-pointer",
+        disabled: "bg-muted text-muted-foreground/80 border-border cursor-not-allowed",
+        danger_outline: " items-center gap-1 px-2 py-1 text-xs font-medium text-red-700 dark:text-red-400 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/30 rounded-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors cursor-pointer",
+        danger_outline_2: "bg-transparent text-red-600 dark:text-red-400 border-red-600 dark:border-red-900/50 hover:bg-red-50 dark:hover:bg-red-900/20 focus:red-600 cursor-pointer",
+        warning: "bg-orange-600 text-white border-orange-600 hover:bg-orange-700 focus:ring-orange-500 cursor-pointer",
         link: "text-primary underline-offset-4 hover:underline",
       },
       size: {
